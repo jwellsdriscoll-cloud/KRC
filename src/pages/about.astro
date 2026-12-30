@@ -5,48 +5,47 @@ import heroImg from '../assets/site/hero-about.jpg';
 ---
 <BaseLayout
   title="About Us"
-  description="Make an appointment with KR Customs in Bremerton, WA, and meet Keith, the owner and builder."
+  description="About the KR Customs shop in Bremerton, WA, how to make an appointment, and Keith, the owner and builder."
   shareImage={heroImg}
 >
   <Hero src={heroImg} alt="The KR Customs shop">
     <p class="krc-eyebrow">About Us</p>
-    <h1 class="krc-h1 mt-3">Making an Appointment</h1>
+    <h1 class="krc-h1 mt-3">About the Shop</h1>
     <p class="krc-lead mt-5">
-      The KR Customs shop is located in Bremerton, WA. The building is clearly marked with our logo and sign.
-      Because of the demanding workflow, initial meetings and estimates are by appointment only. No drop-ins,
-      please. Once we have made our work agreement, you are welcome to drop in and see your car or truck at any
-      time. To make your appointment, please call the shop Monday–Saturday before 11am.
+      The KR Customs shop is equipped with a metal working station, paint room, dedicated
+      assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
+      All vehicles are stored inside and the building is secured every night. Transportation for
+      non-drivable vehicles can be arranged upon completion of the work agreement.
     </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="tel:+13609815029" class="krc-btn">Call 1-360-981-5029</a>
-      <a href="/services/" class="krc-btn-outline">Why Choose KR Customs?</a>
-    </div>
-    <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-      <div>
-        <dt class="krc-label">Shop location</dt>
-        <dd class="mt-1">Bremerton, WA</dd>
-      </div>
-      <div>
-        <dt class="krc-label">Call</dt>
-        <dd class="mt-1">Monday – Saturday, before 11am</dd>
-      </div>
-    </dl>
+    <p class="mt-5">
+      See what's in the shop now on Instagram: <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
+    </p>
   </Hero>
 
-  <section class="bg-surface krc-section">
+  <section id="appointment" class="bg-surface krc-section" aria-labelledby="appointment-heading">
     <div class="krc-container grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 class="krc-h2">About the Shop</h2>
-      <div class="krc-prose max-w-3xl">
-        <p>
-          The KR Customs shop is equipped with a metal working station, paint room, dedicated
-          assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
-          All vehicles are stored inside and the building is secured every night. Transportation for
-          non-drivable vehicles can be arranged upon completion of the work agreement.
+      <h2 id="appointment-heading" class="krc-h2">Making an Appointment</h2>
+      <div class="max-w-3xl">
+        <p class="krc-prose">
+          The KR Customs shop is located in Bremerton, WA. The building is clearly marked with our logo and sign.
+          Because of the demanding workflow, initial meetings and estimates are by appointment only. No drop-ins,
+          please. Once we have made our work agreement, you are welcome to drop in and see your car or truck at any
+          time. To make your appointment, please call the shop Monday–Saturday before 11am.
         </p>
-        <p>
-          See what's in the shop now on Instagram:
-          <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
-        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="tel:+13609815029" class="krc-btn">Call 1-360-981-5029</a>
+          <a href="/services/" class="krc-btn-outline">Why Choose KR Customs?</a>
+        </div>
+        <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div>
+            <dt class="krc-label">Shop location</dt>
+            <dd class="mt-1">Bremerton, WA</dd>
+          </div>
+          <div>
+            <dt class="krc-label">Call</dt>
+            <dd class="mt-1">Monday – Saturday, before 11am</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
