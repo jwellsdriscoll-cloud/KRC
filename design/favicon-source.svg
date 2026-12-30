@@ -1,0 +1,3 @@
+<!-- Source for the favicon (public/favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192/512.png).
+     Letters use Barlow Condensed Black Italic (font-family "BC"); render with that font installed to regenerate. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="rotate(-10 32 32)"><ellipse cx="32" cy="32" rx="31" ry="26" fill="#000"/><ellipse cx="32" cy="32" rx="28" ry="23" fill="#f1ea5a"/><ellipse cx="32" cy="32" rx="25.5" ry="20.5" fill="#eb3223"/></g><text x="32.5" y="46" text-anchor="middle" font-family="Barlow Condensed, BC" font-style="italic" font-size="40" font-weight="900" fill="#f1ea5a" stroke="#000" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" letter-spacing="-1">KR</text></svg>
