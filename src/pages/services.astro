@@ -25,16 +25,33 @@ const tabOff = 'text-text-muted border-transparent hover:text-white';
   <Hero src={heroImg} alt="A silver 1961 Corvette with red side coves">
     <p class="krc-eyebrow">Services</p>
     <h1 class="krc-h1 mt-3">Custom Paint, Bodywork and Chassis Services</h1>
-    <p class="krc-eyebrow mt-14">Step 1</p>
-    <h2 class="krc-h2 mt-3">Project Build Plan</h2>
-    <p class="krc-prose mt-5">
-      Having done as many vehicles as I have, I know that the most important step is creating a Project Build
-      Plan. Before any work begins, I like to sit down with my clients and their car or truck to pick their
-      brain. Find out what direction they want to go in: restoration, custom build, timeline, budget. There are
-      many things to be considered, so this step often helps my clients to understand the options available to
-      them and steps involved.
-    </p>
   </Hero>
+
+  <!-- Step 1: Project Build Plan (no top padding: it continues straight on from the page heading) -->
+  <section class="pb-16 md:pb-24" aria-labelledby="step-1">
+    <div class="krc-container grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+      <div>
+        <p class="krc-eyebrow">Step 1</p>
+        <h2 id="step-1" class="krc-h2 mt-3">Project Build Plan</h2>
+        <p class="krc-prose mt-5 max-w-3xl">
+          Having done as many vehicles as I have, I know that the most important step is creating a Project Build
+          Plan. Before any work begins, I like to sit down with my clients and their car or truck to pick their
+          brain. Find out what direction they want to go in: restoration, custom build, timeline, budget. There are
+          many things to be considered, so this step often helps my clients to understand the options available to
+          them and steps involved.
+        </p>
+      </div>
+      <div class="lg:pt-16">
+        <p class="krc-label">What we'll plan together</p>
+        <ul class="krc-prose mt-4 list-disc pl-5">
+          <li>direction: restoration or custom build</li>
+          <li>timeline for each stage of the work</li>
+          <li>budget that fits your goals</li>
+          <li>options available and the steps involved</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <!-- Step 2: Inspecting Condition -->
   <section class="bg-surface krc-section" aria-labelledby="step-2">
