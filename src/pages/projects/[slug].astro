@@ -32,7 +32,7 @@ const { Content } = await render(project);
 const hasStory = Boolean(project.body?.trim());
 ---
 <BaseLayout
-  title={title}
+  title={`${title.split(' — ')[0]} Build Photos`}
   description={`Photos of the ${title} from the KR Customs shop in Bremerton, WA.`}
   shareImage={hero}
 >

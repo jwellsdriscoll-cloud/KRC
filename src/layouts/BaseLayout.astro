@@ -14,7 +14,8 @@ interface Props {
 }
 
 const { title, description, shareImage = heroHome } = Astro.props;
-const fullTitle = title === 'KR Customs' ? title : `${title} | KR Customs`;
+// A title that already names the shop is used as-is; otherwise "| KR Customs" is added.
+const fullTitle = title.includes('KR Customs') ? title : `${title} | KR Customs`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = await getImage({ src: shareImage, format: 'jpg', width: 1200 });
 
