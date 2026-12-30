@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import heroHome from '../assets/site/hero-home.jpg';
+import logo from '../assets/site/logo.png';
 import { getImage } from 'astro:assets';
 
 interface Props {
@@ -16,6 +17,30 @@ const { title, description, shareImage = heroHome } = Astro.props;
 const fullTitle = title === 'KR Customs' ? title : `${title} | KR Customs`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = await getImage({ src: shareImage, format: 'jpg', width: 1200 });
+
+// Business details for search engines, on the home page only.
+const isHome = Astro.url.pathname === '/';
+const logoImg = isHome ? await getImage({ src: logo, format: 'png' }) : null;
+const business = isHome && logoImg
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'AutoBodyShop',
+      name: 'KR Customs',
+      description,
+      url: Astro.site?.href,
+      telephone: '+1-360-981-5029',
+      logo: new URL(logoImg.src, Astro.site).href,
+      image: new URL(ogImage.src, Astro.site).href,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bremerton',
+        addressRegion: 'WA',
+        addressCountry: 'US',
+      },
+      areaServed: 'Bremerton, WA',
+      sameAs: ['https://www.instagram.com/krcustom82/'],
+    }
+  : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -37,6 +62,8 @@ const ogImage = await getImage({ src: shareImage, format: 'jpg', width: 1200 });
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {business && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
   </head>
   <body class="min-h-screen w-full">
     <main>
