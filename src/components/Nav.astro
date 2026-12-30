@@ -3,14 +3,15 @@ import { Image } from 'astro:assets';
 import logo from '../assets/site/logo.png';
 
 const navItems = [
-  { label: 'Projects', href: '/#projects-grid', match: '/' },
+  // Projects has no match: it is marked current by the script below, only while the grid is the target (/#projects-grid).
+  { label: 'Projects', href: '/#projects-grid', match: null },
   { label: 'Services', href: '/services/', match: '/services' },
   { label: 'Awards',   href: '/awards/',   match: '/awards'   },
   { label: 'About Us', href: '/about/',    match: '/about'    },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (match: string) => path === match;
+const isCurrent = (match: string | null) => match !== null && path === match;
 ---
 <nav id="site-nav" aria-label="Main" class="fixed left-0 right-0 top-0 z-50 border-b-[3px] border-kr-red bg-ink/95 backdrop-blur">
   <div class="krc-container flex items-center gap-4 py-3 md:py-4">
@@ -23,10 +24,7 @@ const isCurrent = (match: string) => path === match;
         <a
           href={item.href}
           aria-current={isCurrent(item.match) ? 'page' : undefined}
-          class:list={[
-            'font-display font-semibold uppercase tracking-[0.08em] text-[1.05rem] lg:text-[1.2rem] whitespace-nowrap py-1 border-b-2 transition-colors duration-200',
-            isCurrent(item.match) ? 'text-white border-kr-red' : 'text-white border-transparent hover:text-kr-yellow',
-          ]}
+          class="font-display font-semibold uppercase tracking-[0.08em] text-[1.05rem] lg:text-[1.2rem] whitespace-nowrap py-1 border-b-2 transition-colors duration-200 text-white border-transparent hover:text-kr-yellow [&[aria-current]]:border-kr-red [&[aria-current]]:hover:text-white"
         >{item.label}</a>
       ))}
       <a href="/about/#appointment" class="krc-btn-outline ml-2 lg:ml-4 !min-h-0 !py-1.5 !px-4 lg:!px-5">Make Your Appointment</a>
@@ -51,10 +49,7 @@ const isCurrent = (match: string) => path === match;
         <a
           href={item.href}
           aria-current={isCurrent(item.match) ? 'page' : undefined}
-          class:list={[
-            'font-display font-semibold uppercase tracking-[0.08em] text-[1.35rem] py-3 border-b border-line',
-            isCurrent(item.match) ? 'text-kr-red' : 'text-white',
-          ]}
+          class="font-display font-semibold uppercase tracking-[0.08em] text-[1.35rem] py-3 border-b border-line text-white [&[aria-current]]:text-kr-red"
         >{item.label}</a>
       ))}
       <a href="/about/#appointment" class="krc-btn mt-5 mb-3">Make Your Appointment</a>
@@ -82,4 +77,16 @@ const isCurrent = (match: string) => path === match;
   toggle.addEventListener('click', () => setOpen(Boolean(menu.hidden)));
   menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setOpen(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+
+  // Projects is current only while the address points at the grid (/#projects-grid).
+  // Clicking the logo loads / with no anchor, so Projects is unselected again.
+  const markProjects = () => {
+    const onGrid = location.pathname === '/' && location.hash === '#projects-grid';
+    for (const a of nav.querySelectorAll('a[href="/#projects-grid"]')) {
+      if (onGrid) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  markProjects();
+  addEventListener('hashchange', markProjects);
 </script>
