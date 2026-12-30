@@ -2,10 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Page not found" description="This page doesn't exist on the KR Customs site.">
-  <div class="min-h-screen flex items-center justify-center px-6">
-    <div class="text-center">
-      <h1 class="krc-font text-white text-[24px] mb-6">Page not found</h1>
-      <a href="/" class="krc-btn px-6 py-3">Go to the home page</a>
+  <section class="krc-container flex min-h-[80vh] flex-col items-start justify-center pt-[91px]">
+    <p class="krc-eyebrow">Error 404</p>
+    <h1 class="krc-h1 mt-3">Page not found</h1>
+    <p class="krc-lead mt-5 max-w-xl">This address doesn't match any page on the site. The page may have moved, or the address may have a typo.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="krc-btn">Go to the home page</a>
+      <a href="/projects/" class="krc-btn-outline">See our projects</a>
     </div>
-  </div>
+  </section>
 </BaseLayout>

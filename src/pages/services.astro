@@ -7,184 +7,128 @@ import inspect1 from '../assets/site/inspection-1.jpg';
 import inspect2 from '../assets/site/inspection-2.jpg';
 import inspect3 from '../assets/site/inspection-3.jpg';
 import chassisImg from '../assets/site/chassis.jpg';
-import paintingImg from '../assets/site/hero-services.jpg';
 
 const tabs = [
   { id: 'deconstruction', label: 'Deconstruction' },
   { id: 'sheet-metal',    label: 'Sheet Metal Repair' },
   { id: 'pre-build',      label: 'Pre Build and Finish Work' },
 ];
-const tabBase = 'krc-font text-[11px] sm:text-[14px] md:text-[20px] uppercase text-center flex items-center justify-center p-3 md:p-4 cursor-pointer transition-all duration-200 border-2';
-const tabOn  = 'krc-panel text-[#eb3223] border-transparent';
-const tabOff = 'bg-[rgba(0,0,0,0.4)] text-[#f1ea5a] border-[#f1ea5a] hover:bg-[rgba(0,0,0,0.7)]';
+const tabBase = 'font-display font-semibold uppercase tracking-[0.06em] text-[1rem] sm:text-[1.2rem] whitespace-nowrap py-3 -mb-px border-b-2 cursor-pointer transition-colors duration-200';
+const tabOn  = 'text-white border-kr-red';
+const tabOff = 'text-text-muted border-transparent hover:text-white';
 ---
 <BaseLayout
   title="Services"
   description="How KR Customs works: build planning, inspection, sheet metal repair, custom chassis construction, paint and final assembly."
   shareImage={heroImg}
 >
-  <Hero src={heroImg} alt="A car in the KR Customs paint room">
-    <div class="absolute bottom-2 left-0 right-0 z-[5]">
-      <div class="krc-panel py-3 md:py-5 px-6 md:px-10">
-        <h1 class="krc-heading mb-3">Step 1: Project Build Plan</h1>
-        <p class="krc-body">
-          Having done as many vehicles as I have, I know that the most important step is creating a Project Build
-          Plan. Before any work begins, I like to sit down with my clients and their car or truck to pick their
-          brain. Find out what direction they want to go in: restoration, custom build, time line, budget. There are
-          many things to be considered so this step often helps my clients to understand the options available to
-          them and steps involved.
-        </p>
-      </div>
-    </div>
+  <Hero src={heroImg} alt="A silver 1961 Corvette with red side coves">
+    <p class="krc-eyebrow">Services · Step 1</p>
+    <h1 class="krc-h1 mt-3">Project Build Plan</h1>
+    <p class="krc-lead mt-5">
+      Having done as many vehicles as I have, I know that the most important step is creating a Project Build
+      Plan. Before any work begins, I like to sit down with my clients and their car or truck to pick their
+      brain. Find out what direction they want to go in: restoration, custom build, time line, budget. There are
+      many things to be considered so this step often helps my clients to understand the options available to
+      them and steps involved.
+    </p>
   </Hero>
 
-  <div class="krc-red-bar"></div>
-
   <!-- Step 2: Inspecting Condition -->
-  <section class="bg-[#464444] w-full">
-    <div class="krc-section py-8 md:py-12">
-      <div class="max-w-[1302px] mx-auto">
-        <div class="krc-panel p-6 md:p-10 mb-6">
-          <h2 class="krc-heading mb-3">Step 2: Inspecting Condition</h2>
-          <p class="krc-body">
+  <section class="bg-surface krc-section" aria-labelledby="step-2">
+    <div class="krc-container">
+      <div class="grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-end">
+        <div>
+          <p class="krc-eyebrow">Step 2</p>
+          <h2 id="step-2" class="krc-h2 mt-3">Inspecting Condition</h2>
+          <p class="krc-prose mt-5 max-w-3xl">
             It's important to go over the car or truck to discern a rough idea of its condition. It can be
             difficult to know all the problem areas hidden under paint or old body work, but areas to address can
             be established by doing this, as well as a project timeline and quote for stripping the vehicle to
             bare steel. Once all the damage is exposed an accurate project quote can be created.
           </p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="flex gap-3">
           {[inspect1, inspect2, inspect3].map((img, i) => (
-            <div class="relative aspect-video overflow-hidden rounded-[4px]">
-              <Image src={img} alt={`Vehicle inspection, photo ${i + 1}`} class="absolute inset-0 w-full h-full object-cover" />
-            </div>
+            <Image src={img} alt={`Vehicle inspection, photo ${i + 1}`} class="w-1/3 max-w-[200px] aspect-square object-cover rounded-[2px]" />
+          ))}
+        </div>
+      </div>
+
+      <div class="services-tabs mt-14" data-on={tabOn} data-off={tabOff}>
+        <div role="tablist" aria-label="Body work stages" class="flex gap-6 sm:gap-10 overflow-x-auto border-b border-line">
+          {tabs.map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-controls={`panel-${tab.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class:list={[tabBase, i === 0 ? tabOn : tabOff]}
+            >{tab.label}</button>
           ))}
         </div>
 
-        <div class="services-tabs" data-on={tabOn} data-off={tabOff}>
-          <div role="tablist" aria-label="Body work stages" class="grid grid-cols-3 gap-0">
-            {tabs.map((tab, i) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${tab.id}`}
-                aria-controls={`panel-${tab.id}`}
-                aria-selected={i === 0 ? 'true' : 'false'}
-                tabindex={i === 0 ? 0 : -1}
-                class:list={[tabBase, i === 0 ? tabOn : tabOff]}
-              >{tab.label}</button>
-            ))}
-          </div>
-
-          <div role="tabpanel" id="panel-deconstruction" aria-labelledby="tab-deconstruction" class="flex flex-col md:flex-row gap-0">
-            <div class="krc-panel flex-[1] p-6 md:p-10">
-              <p class="krc-body leading-8">Once our agreement is finalized, disassembly and stripping begins.</p>
-            </div>
-            <div class="krc-panel flex-[2] p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-              <div class="krc-body leading-8">
-                <p class="mb-2">Depending on the job this can include:</p>
-                <ul class="list-disc ml-6 space-y-1">
-                  <li>glass removal</li>
-                  <li>door, hood, trunk and fender removal</li>
-                  <li>frame off</li>
-                  <li>mechanical removal (exhaust, fuel system, drive train, brakes, etc.)</li>
-                  <li>paint and filler removal by: media blast, chemical or sanding (depending on situation)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div role="tabpanel" id="panel-sheet-metal" aria-labelledby="tab-sheet-metal" hidden class="flex-col md:flex-row gap-0 [&:not([hidden])]:flex">
-            <div class="krc-panel flex-[1] p-6 md:p-10">
-              <div class="krc-body space-y-4">
-                <p>
-                  The key to a great paint job is the surface it is painted over. Every project is blistered down to bare metal
-                  for rust repair. All damaged areas are cut out to leave as much of the good original metal as possible, I then
-                  weld in new steel.
-                </p>
-                <p>
-                  I prefer to build all my own repair panels, however if you are certain you would like to OEM parts I will
-                  gladly use them. I have yet to find remanufactured repair panels that meet my standards.
-                </p>
-              </div>
-            </div>
-            <div class="krc-panel flex-[2] p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-              <div class="krc-body leading-8">
-                <p class="mb-2">
-                  I utilize the following to fabricate, repair panels or for modifications such as chopping, sectioning and
-                  channeling:
-                </p>
-                <ul class="list-disc ml-6 space-y-1">
-                  <li>heat shrinking</li>
-                  <li>english wheel</li>
-                  <li>welding (tig, acetylene, mig)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div role="tabpanel" id="panel-pre-build" aria-labelledby="tab-pre-build" hidden class="flex-col md:flex-row gap-0 [&:not([hidden])]:flex">
-            <div class="krc-panel flex-[1] p-6 md:p-10">
-              <div class="krc-body space-y-4">
-                <p>
-                  Once the vehicle is all good metal, it is ready for the pre build. This is done to ensure that every thing
-                  will go together perfectly during final assembly.
-                </p>
-                <p>
-                  Now it is time for the finish work. Metal etching, priming and block sanding. This is done to protect all
-                  that good steel and smooth out any small imperfections.
-                </p>
-              </div>
-            </div>
-            <div class="krc-panel flex-[2] p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-              <div class="krc-body leading-8">
-                <p class="mb-2">This complete mock up can include:</p>
-                <ul class="list-disc ml-6 space-y-1">
-                  <li>body panels</li>
-                  <li>drivetrain</li>
-                  <li>suspension</li>
-                  <li>custom glass templates</li>
-                  <li>fit and gap</li>
-                  <li>flush fitting</li>
-                </ul>
-              </div>
-            </div>
+        <div role="tabpanel" id="panel-deconstruction" aria-labelledby="tab-deconstruction" class="grid gap-8 pt-8 md:grid-cols-[1fr_2fr] md:gap-16 [&[hidden]]:hidden">
+          <p class="krc-prose">Once our agreement is finalized, disassembly and stripping begins.</p>
+          <div class="krc-prose">
+            <p>Depending on the job this can include:</p>
+            <ul>
+              <li>glass removal</li>
+              <li>door, hood, trunk and fender removal</li>
+              <li>frame off</li>
+              <li>mechanical removal (exhaust, fuel system, drive train, brakes, etc.)</li>
+              <li>paint and filler removal by: media blast, chemical or sanding (depending on situation)</li>
+            </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <div class="krc-red-bar"></div>
-
-  <!-- Custom Chassis Construction -->
-  <section class="bg-black w-full">
-    <div class="krc-section py-8 md:py-12">
-      <div class="max-w-[1302px] mx-auto">
-        <div class="flex flex-col md:flex-row gap-0">
-          <div class="relative w-full md:w-[30%] min-h-[200px] md:min-h-0 overflow-hidden rounded-[4px] md:rounded-r-none">
-            <Image src={chassisImg} alt="A custom chassis" class="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          <div class="krc-panel flex-[1] p-6 md:p-10">
-            <h2 class="krc-heading mb-3">Custom Chassis Construction</h2>
-            <p class="krc-body">
-              Along with paint and body, I have over twenty years of experience in custom builds. Ranging from
-              small modifications to complete concept cars. If you think it up, I can build it.
-              <br /><br />
-              Please see the <a href="/awards/" class="text-[#f1ea5a] underline underline-offset-4">Awards</a> page for examples.
+        <div role="tabpanel" id="panel-sheet-metal" aria-labelledby="tab-sheet-metal" hidden class="grid gap-8 pt-8 md:grid-cols-[1fr_2fr] md:gap-16 [&[hidden]]:hidden">
+          <div class="krc-prose">
+            <p>
+              The key to a great paint job is the surface it is painted over. Every project is blistered down to bare metal
+              for rust repair. All damaged areas are cut out to leave as much of the good original metal as possible, I then
+              weld in new steel.
+            </p>
+            <p>
+              I prefer to build all my own repair panels, however if you are certain you would like to OEM parts I will
+              gladly use them. I have yet to find remanufactured repair panels that meet my standards.
             </p>
           </div>
-          <div class="krc-panel p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-            <ul class="krc-body leading-8 list-disc ml-6 space-y-1">
-              <li>brake systems</li>
-              <li>fuel systems</li>
-              <li>cross members</li>
-              <li>full chassis</li>
-              <li>drivetrain and rearend</li>
-              <li>exhaust systems</li>
-              <li>steering and frontend</li>
+          <div class="krc-prose">
+            <p>
+              I utilize the following to fabricate, repair panels or for modifications such as chopping, sectioning and
+              channeling:
+            </p>
+            <ul>
+              <li>heat shrinking</li>
+              <li>english wheel</li>
+              <li>welding (tig, acetylene, mig)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-pre-build" aria-labelledby="tab-pre-build" hidden class="grid gap-8 pt-8 md:grid-cols-[1fr_2fr] md:gap-16 [&[hidden]]:hidden">
+          <div class="krc-prose">
+            <p>
+              Once the vehicle is all good metal, it is ready for the pre build. This is done to ensure that every thing
+              will go together perfectly during final assembly.
+            </p>
+            <p>
+              Now it is time for the finish work. Metal etching, priming and block sanding. This is done to protect all
+              that good steel and smooth out any small imperfections.
+            </p>
+          </div>
+          <div class="krc-prose">
+            <p>This complete mock up can include:</p>
+            <ul>
+              <li>body panels</li>
+              <li>drivetrain</li>
               <li>suspension</li>
+              <li>custom glass templates</li>
+              <li>fit and gap</li>
+              <li>flush fitting</li>
             </ul>
           </div>
         </div>
@@ -192,41 +136,60 @@ const tabOff = 'bg-[rgba(0,0,0,0.4)] text-[#f1ea5a] border-[#f1ea5a] hover:bg-[r
     </div>
   </section>
 
-  <div class="krc-red-bar"></div>
+  <!-- Custom Chassis Construction -->
+  <section class="krc-section" aria-labelledby="chassis">
+    <div class="krc-container grid gap-10 md:grid-cols-[200px_1fr] lg:grid-cols-[200px_3fr_2fr] lg:gap-16">
+      <Image src={chassisImg} alt="A custom chassis" class="w-full max-w-[200px] aspect-square object-cover rounded-[2px]" />
+      <div>
+        <h2 id="chassis" class="krc-h2">Custom Chassis Construction</h2>
+        <div class="krc-prose mt-5">
+          <p>
+            Along with paint and body, I have over twenty years of experience in custom builds. Ranging from
+            small modifications to complete concept cars. If you think it up, I can build it.
+          </p>
+          <p>Please see the <a href="/awards/" class="krc-link">Awards</a> page for examples.</p>
+        </div>
+      </div>
+      <ul class="krc-prose grid grid-cols-2 gap-x-8 gap-y-1 self-start md:col-span-2 lg:col-span-1 lg:grid-cols-1 list-disc pl-5 [&>li+li]:!mt-0">
+        <li>brake systems</li>
+        <li>fuel systems</li>
+        <li>cross members</li>
+        <li>full chassis</li>
+        <li>drivetrain and rearend</li>
+        <li>exhaust systems</li>
+        <li>steering and frontend</li>
+        <li>suspension</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- Step 3: Painting and Final Assembly -->
-  <section class="bg-[#464444] w-full">
-    <div class="krc-section py-8 md:py-12">
-      <div class="max-w-[1302px] mx-auto">
-        <div class="relative w-full h-[25vh] sm:h-[35vh] md:h-[320px] overflow-hidden rounded-[4px] mb-6">
-          <Image src={paintingImg} alt="A car being painted" class="absolute inset-0 w-full h-full object-cover" />
+  <section class="bg-surface krc-section" aria-labelledby="step-3">
+    <div class="krc-container grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+      <div>
+        <p class="krc-eyebrow">Step 3</p>
+        <h2 id="step-3" class="krc-h2 mt-3">Painting and Final Assembly</h2>
+        <div class="krc-prose mt-5 max-w-3xl">
+          <p>
+            When it comes to the color I want to make sure you are absolutely happy. I will gladly spray color
+            samples on scrap steel so you can see the color on real metal, even take it home with you and look
+            at it in different kinds of light.
+          </p>
+          <p>
+            This is when it all comes together. Depending on the extent of the work done, mechanical pieces are
+            installed, all panels, glass and chrome go back on. Everything is inspected to ensure it is
+            functioning properly.
+          </p>
         </div>
-        <div class="flex flex-col md:flex-row gap-0">
-          <div class="krc-panel flex-[1] p-6 md:p-10">
-            <h2 class="krc-heading mb-3">Step 3: Painting and Final Assembly</h2>
-            <p class="krc-body mb-3">
-              When it comes to the color I want to make sure you are absolutely happy. I will gladly spray color
-              samples on scrap steel so you can see the color on real metal, even take it home with you and look
-              at it in different kinds of light.
-            </p>
-            <p class="krc-body">
-              This is when it all comes together. Depending on the extent of the work done, mechanical pieces are
-              installed, all panels, glass and chrome go back on. Everything is inspected to ensure it is
-              functioning properly.
-            </p>
-          </div>
-          <div class="krc-panel p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-            <div class="krc-body leading-8">
-              <p class="mb-2">You have several options to consider:</p>
-              <ul class="list-disc ml-6 space-y-1">
-                <li>single stage</li>
-                <li>3 stage candy: base color, translucent, clear coat</li>
-                <li>pearl: one shot base, then color</li>
-                <li>metalics: 3–5 base coats, 3–5 clear coats</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="lg:pt-16">
+        <p class="krc-label">You have several options to consider</p>
+        <ul class="krc-prose mt-4 list-disc pl-5">
+          <li>single stage</li>
+          <li>3 stage candy: base color, translucent, clear coat</li>
+          <li>pearl: one shot base, then color</li>
+          <li>metalics: 3–5 base coats, 3–5 clear coats</li>
+        </ul>
       </div>
     </div>
   </section>

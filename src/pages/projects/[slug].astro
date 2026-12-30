@@ -33,34 +33,29 @@ const hasStory = Boolean(project.body?.trim());
   shareImage={hero}
 >
   <Hero src={hero} alt={title}>
-    <div class="absolute bottom-2 left-0 right-0 z-[5]">
-      <div class="krc-panel flex flex-row items-center justify-between py-3 md:py-5 px-6 md:px-10">
-        <h1 class="krc-heading">{title}</h1>
-        <a href="#photo-gallery" class="krc-btn px-4 md:px-6 py-2 md:py-4 shrink-0 ml-6">See Photos</a>
-      </div>
-    </div>
+    <p class="krc-eyebrow">Project</p>
+    <h1 class="krc-h1 mt-3">{title}</h1>
+    <div class="mt-8"><a href="#photo-gallery" class="krc-btn">See all {photos.length} photos</a></div>
   </Hero>
 
-  <div class="krc-red-bar"></div>
-
   {hasStory && (
-    <section class="krc-section lg:px-[12%] pt-6" aria-label="About this build">
-      <div class="krc-panel krc-body p-6 md:p-10 space-y-4"><Content /></div>
+    <section class="krc-container pb-4" aria-label="About this build">
+      <div class="krc-prose max-w-3xl"><Content /></div>
     </section>
   )}
 
-  <section id="photo-gallery" aria-label="Photos" class="px-4 sm:px-8 lg:px-[12%] py-6">
+  <section id="photo-gallery" aria-label="Photos" class="krc-container pt-8 pb-16 md:pb-24">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
       {photos.map((photo, i) => {
         const tall = i === 0 || i === 4;
         return (
-          <div class:list={['relative overflow-hidden rounded-[4px]', tall && 'md:row-span-2']}>
+          <div class:list={['relative overflow-hidden rounded-[2px]', tall && 'md:row-span-2']}>
             <div class:list={['w-full relative', tall ? 'aspect-[3/4] md:h-full' : 'aspect-video']}>
               <Image
                 src={photo}
                 alt={`${title}, photo ${i + 1} of ${photos.length}`}
                 widths={[480, 750]}
-                sizes="(min-width: 768px) 38vw, 100vw"
+                sizes="(min-width: 768px) 45vw, 100vw"
                 class="absolute inset-0 w-full h-full object-cover"
               />
             </div>

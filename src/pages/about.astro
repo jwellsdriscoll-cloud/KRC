@@ -9,76 +9,71 @@ import heroImg from '../assets/site/hero-about.jpg';
   shareImage={heroImg}
 >
   <Hero src={heroImg} alt="The KR Customs shop">
-    <div class="absolute bottom-2 left-0 right-0 px-4 sm:px-8 lg:px-[12%] z-[5]">
-      <div class="krc-panel p-6 md:p-10">
-        <h1 class="krc-heading mb-3">Making an Appointment</h1>
-        <p class="krc-body">
-          The KR Customs shop is located in Silverdale, Wa. The building is clearly marked with our logo and sign,
-          because of the demanding work flow, initial meetings and estimates are by appointment only, no drop-ins
-          please. Once we have made our work agreement you are welcome to drop-in and see your car or truck at any
-          time. To make your appointment, please call the shop Monday - Saturday before 11am at:
+    <p class="krc-eyebrow">About Us</p>
+    <h1 class="krc-h1 mt-3">Making an Appointment</h1>
+    <p class="krc-lead mt-5">
+      The KR Customs shop is located in Silverdale, Wa. The building is clearly marked with our logo and sign,
+      because of the demanding work flow, initial meetings and estimates are by appointment only, no drop-ins
+      please. Once we have made our work agreement you are welcome to drop-in and see your car or truck at any
+      time. To make your appointment, please call the shop Monday - Saturday before 11am at:
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="tel:+13609815029" class="krc-btn">Call 1-360-981-5029</a>
+      <a href="/services/" class="krc-btn-outline">Why Choose KR Customs?</a>
+    </div>
+    <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+      <div>
+        <dt class="krc-label">Shop location</dt>
+        <dd class="mt-1">Silverdale, WA 98383</dd>
+      </div>
+      <div>
+        <dt class="krc-label">Call</dt>
+        <dd class="mt-1">Monday – Saturday, before 11am</dd>
+      </div>
+    </dl>
+  </Hero>
+
+  <section class="bg-surface krc-section">
+    <div class="krc-container grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 class="krc-h2">About the Shop</h2>
+      <div class="krc-prose max-w-3xl">
+        <p>
+          The KR Customs shop is equipped with a metal working station, paint room, dedicated
+          assembly/disassembly and storage spaces for each vehicle and its parts while being worked on.
+          All vehicles are stored inside and the building is secured every night. Transportation for
+          non-drivable vehicles can be arranged upon completion of the work agreement.
         </p>
       </div>
     </div>
-  </Hero>
+  </section>
 
-  <div class="px-4 sm:px-8 lg:px-[12%]">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-0">
-      <div class="krc-panel p-6 md:p-10">
-        <h2 class="krc-heading mb-2">Shop Phone:</h2>
-        <p class="krc-body leading-8"><a href="tel:+13609815029" class="hover:text-[#f1ea5a] underline-offset-4 hover:underline">1-360-981-5029</a></p>
-      </div>
-      <div class="krc-panel p-6 md:p-10 border-t border-b border-white/10 sm:border-t-0 sm:border-b-0 sm:border-l sm:border-r">
-        <h2 class="krc-heading mb-2">Shop Location:</h2>
-        <p class="krc-body leading-8">Silverdale, WA 98383</p>
-      </div>
-      <div class="krc-panel p-6 md:p-10 flex items-start">
-        <a href="/services/" class="krc-btn px-4 md:px-6 py-2 md:py-4">Why Choose KR Customs?</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="krc-red-bar mt-6"></div>
-
-  <div class="bg-[#464444] w-full">
-    <div class="krc-section py-12">
-      <div class="max-w-[1280px] mx-auto">
-        <div class="krc-panel p-6 md:p-10">
-          <div class="krc-body space-y-4">
-            <h2 class="krc-heading">About the Shop</h2>
-            <p>
-              The KR Customs shop is equipped with a metal working station, paint room, dedicated
-              assembly/disassembly and storage spaces for each vehicle and its parts while being worked on.
-              All vehicles are stored inside and the building is secured every night. Transportation for
-              non-drivable vehicles can be arranged upon completion of the work agreement.
-            </p>
-
-            <h2 class="krc-heading pt-2">About the Owner</h2>
-            <p>
-              I'm not a flashy guy, I think the subtle features that sneak up on you are the best. I can
-              appreciate the timeless look of cars with stock colors and the pop of a custom color. After all
-              these years, there's not one of the cars I've done that doesn't get me excited when I see it.
-            </p>
-            <p>
-              I started my first shop when I was 16, it had a dirt floor and barely room for one car. In 1988,
-              when I walked through the door at Boyd Coddington's shop and saw the level of work he was doing I
-              thought, "man, this is it!" Over my ten years there, I worked on some amazing projects and some
-              long days, but it never really felt like work to me. I loved every day.
-            </p>
-            <p>
-              When I moved back to my hometown here in Washington, I opened my own shop and can house up to 7
-              vehicles at one time. I utilize many of the technics and skills I learned working in California,
-              but when a job requires another set of hands I like to work with my son, Stephen, who is naturally
-              talented in panel alignment.
-            </p>
-            <p>
-              I appreciate you taking the time to learn a little about my work and I hope to talk with you soon
-              about your project.
-            </p>
-            <p>- Keith</p>
-          </div>
-        </div>
+  <section class="krc-section">
+    <div class="krc-container grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 class="krc-h2">About the Owner</h2>
+      <div class="krc-prose max-w-3xl">
+        <p>
+          I'm not a flashy guy, I think the subtle features that sneak up on you are the best. I can
+          appreciate the timeless look of cars with stock colors and the pop of a custom color. After all
+          these years, there's not one of the cars I've done that doesn't get me excited when I see it.
+        </p>
+        <p>
+          I started my first shop when I was 16, it had a dirt floor and barely room for one car. In 1988,
+          when I walked through the door at Boyd Coddington's shop and saw the level of work he was doing I
+          thought, "man, this is it!" Over my ten years there, I worked on some amazing projects and some
+          long days, but it never really felt like work to me. I loved every day.
+        </p>
+        <p>
+          When I moved back to my hometown here in Washington, I opened my own shop and can house up to 7
+          vehicles at one time. I utilize many of the technics and skills I learned working in California,
+          but when a job requires another set of hands I like to work with my son, Stephen, who is naturally
+          talented in panel alignment.
+        </p>
+        <p>
+          I appreciate you taking the time to learn a little about my work and I hope to talk with you soon
+          about your project.
+        </p>
+        <p class="font-display text-2xl font-semibold uppercase tracking-wide">— Keith</p>
       </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

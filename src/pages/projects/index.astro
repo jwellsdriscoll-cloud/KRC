@@ -9,13 +9,10 @@ import heroImg from '../../assets/site/hero-home.jpg';
   description="Restorations, custom builds and paint work from the KR Customs shop in Silverdale, Washington."
 >
   <Hero src={heroImg} alt="A finished KR Customs build">
-    <div class="absolute bottom-0 right-0 krc-panel flex flex-col gap-4 md:gap-8 items-end p-4 sm:p-6 md:p-8 w-full sm:w-[60%] lg:w-[40%]">
-      <div class="w-full">
-        <h1 class="krc-heading mb-1">Welcome to KR Customs</h1>
-        <p class="krc-body">We specialize in custom automotive builds, paint, and classic vehicle restorations in the Pacific Northwest.</p>
-      </div>
-      <a href="#projects-grid" class="krc-btn px-4 md:px-6 py-2 md:py-4 shrink-0">See our Projects</a>
-    </div>
+    <p class="krc-eyebrow">Silverdale, Washington</p>
+    <h1 class="krc-h1 mt-3">Welcome to KR Customs</h1>
+    <p class="krc-lead mt-5">We specialize in custom automotive builds, paint, and classic vehicle restorations in the Pacific Northwest.</p>
+    <div class="mt-8"><a href="#projects-grid" class="krc-btn">See our Projects</a></div>
   </Hero>
   <ProjectGrid />
 </BaseLayout>

@@ -12,30 +12,30 @@ const navItems = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (match: string) => path === match;
 ---
-<nav id="site-nav" aria-label="Main" class="fixed left-0 right-0 top-0 z-50 bg-[rgba(0,0,0,0.9)]">
-  <div class="krc-section flex items-center pb-4 md:pb-6 pt-4 gap-4">
+<nav id="site-nav" aria-label="Main" class="fixed left-0 right-0 top-0 z-50 border-b-[3px] border-kr-red bg-ink/95 backdrop-blur">
+  <div class="krc-container flex items-center gap-4 py-3 md:py-4">
     <a href="/" class="shrink-0" aria-label="KR Customs home">
-      <Image src={logo} alt="KR Customs" class="h-10 md:h-[72px] w-auto object-contain" loading="eager" />
+      <Image src={logo} alt="KR Customs" class="h-10 md:h-14 w-auto object-contain" loading="eager" />
     </a>
 
-    <div class="hidden md:flex flex-1 items-center justify-end gap-6 lg:gap-10 flex-nowrap min-w-0">
+    <div class="hidden md:flex flex-1 items-center justify-end gap-6 lg:gap-9 min-w-0">
       {navItems.map((item) => (
         <a
           href={item.href}
           aria-current={isCurrent(item.match) ? 'page' : undefined}
           class:list={[
-            'krc-font shrink-0 leading-8 text-[16px] lg:text-[20px] uppercase whitespace-nowrap transition-colors duration-200',
-            isCurrent(item.match) ? 'text-[#eb3223]' : 'text-white hover:text-[#f1ea5a]',
+            'font-display font-semibold uppercase tracking-[0.08em] text-[1.05rem] lg:text-[1.2rem] whitespace-nowrap py-1 border-b-2 transition-colors duration-200',
+            isCurrent(item.match) ? 'text-white border-kr-red' : 'text-white border-transparent hover:text-kr-yellow',
           ]}
         >{item.label}</a>
       ))}
-      <a href="/about/" class="krc-btn-outline shrink-0 ml-4 px-4 md:px-6 py-2">Make Your Appointment</a>
+      <a href="/about/" class="krc-btn-outline ml-2 lg:ml-4 !min-h-0 !py-1.5 !px-4 lg:!px-5">Make Your Appointment</a>
     </div>
 
     <button
       id="nav-toggle"
       type="button"
-      class="md:hidden ml-auto text-white p-2 shrink-0 cursor-pointer"
+      class="md:hidden ml-auto -mr-2 flex h-11 w-11 items-center justify-center text-white cursor-pointer"
       aria-label="Menu"
       aria-expanded="false"
       aria-controls="nav-mobile"
@@ -45,15 +45,20 @@ const isCurrent = (match: string) => path === match;
     </button>
   </div>
 
-  <div id="nav-mobile" hidden class="md:hidden flex-col items-start krc-section pb-4 gap-4 border-t border-white/10 [&:not([hidden])]:flex">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        aria-current={isCurrent(item.match) ? 'page' : undefined}
-        class:list={['krc-font text-[18px] uppercase whitespace-nowrap pt-2', isCurrent(item.match) ? 'text-[#eb3223]' : 'text-white']}
-      >{item.label}</a>
-    ))}
-    <a href="/about/" class="krc-btn-outline px-6 py-2">Make Your Appointment</a>
+  <div id="nav-mobile" hidden class="md:hidden border-t border-line [&:not([hidden])]:block">
+    <div class="krc-container flex flex-col py-2">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isCurrent(item.match) ? 'page' : undefined}
+          class:list={[
+            'font-display font-semibold uppercase tracking-[0.08em] text-[1.35rem] py-3 border-b border-line',
+            isCurrent(item.match) ? 'text-kr-red' : 'text-white',
+          ]}
+        >{item.label}</a>
+      ))}
+      <a href="/about/" class="krc-btn mt-5 mb-3">Make Your Appointment</a>
+    </div>
   </div>
 </nav>
 
@@ -64,7 +69,7 @@ const isCurrent = (match: string) => path === match;
 
   // Keep anchored sections (e.g. #projects-grid) clear of the fixed nav
   const setNavHeight = () =>
-    document.documentElement.style.setProperty('--nav-height', `${nav.querySelector('div')!.offsetHeight}px`);
+    document.documentElement.style.setProperty('--nav-height', `${(nav.firstElementChild as HTMLElement).offsetHeight + 3}px`);
   setNavHeight();
   addEventListener('resize', setNavHeight);
 

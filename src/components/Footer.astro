@@ -1,12 +1,49 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/logo.png';
+
 const year = new Date().getFullYear();
+const pages = [
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Awards',   href: '/awards/' },
+  { label: 'About Us', href: '/about/' },
+];
 ---
-<div class="krc-red-bar"></div>
-<footer class="krc-section flex flex-col sm:flex-row items-start justify-between py-8 gap-4">
-  <p class="krc-body leading-8">Copyright © KR Customs {year}, all rights reserved</p>
-  <div class="text-right krc-font uppercase">
-    <h2 class="krc-heading">Office Hours</h2>
-    <p class="krc-body leading-8">Monday - Saturday before 11am</p>
-    <p class="krc-body leading-8"><a href="tel:+13609815029" class="hover:text-[#f1ea5a] underline-offset-4 hover:underline">1-360-981-5029</a></p>
+<footer class="border-t-[3px] border-kr-red bg-surface">
+  <div class="krc-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <a href="/" aria-label="KR Customs home" class="inline-block">
+        <Image src={logo} alt="KR Customs" class="h-12 w-auto" />
+      </a>
+      <p class="mt-4 max-w-xs text-text-muted leading-relaxed">
+        Custom builds, paint, and classic vehicle restorations in the Pacific Northwest.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="krc-label">Pages</h2>
+      <ul class="mt-4 space-y-2">
+        {pages.map((p) => (
+          <li><a href={p.href} class="hover:text-kr-yellow hover:underline underline-offset-4">{p.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="krc-label">Visit</h2>
+      <p class="mt-4 leading-relaxed">Bremerton, WA</p>
+      <p class="text-text-muted leading-relaxed">By appointment only</p>
+    </div>
+
+    <div>
+      <h2 class="krc-label">Call the shop</h2>
+      <p class="mt-4"><a href="tel:+13609815029" class="krc-link text-lg">1-360-981-5029</a></p>
+      <p class="mt-1 text-text-muted leading-relaxed">Monday – Saturday, before 11am</p>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <p class="krc-container py-6 text-sm text-text-muted">© {year} KR Customs. All rights reserved.</p>
   </div>
 </footer>

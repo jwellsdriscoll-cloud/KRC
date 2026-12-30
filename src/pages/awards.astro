@@ -10,30 +10,24 @@ import award1933 from '../assets/site/award-1933-handmade-roadster.jpg';
 const awards = [
   {
     img:   award1929,
-    title: "America's Most Beautiful Roadster Award",
-    quote: 'My Favorite Part: When the body came to me from Ron Covell all the metal work was completely done. I mean no filler, not even hammer marks in the metal.',
+    quote: 'When the body came to me from Ron Covell all the metal work was completely done. I mean no filler, not even hammer marks in the metal.',
     year:  '1992',
     car:   '1929 Ford Roadster',
     owner: 'Dennis V.',
-    bg:    'bg-[#464444]',
   },
   {
     img:   award1932,
-    title: "America's Most Beautiful Roadster Award",
-    quote: "My Favorite Part: With Boyd's cars, man you love'em when they're done.",
+    quote: "With Boyd's cars, man you love'em when they're done.",
     year:  '1996',
     car:   '1932 Handmade Roadster',
     owner: 'Boyd C.',
-    bg:    'bg-black',
   },
   {
     img:   award1933,
-    title: "America's Most Beautiful Roadster Award",
-    quote: 'My Favorite Part: The body was handmade and we hand rubbed the entire thing. In the end, it was all paint or chrome.',
+    quote: 'The body was handmade and we hand rubbed the entire thing. In the end, it was all paint or chrome.',
     year:  '2001',
     car:   '1933 Handmade Roadster',
     owner: 'Richard B.',
-    bg:    'bg-[#464444]',
   },
 ];
 ---
@@ -42,46 +36,36 @@ const awards = [
   description="Award-winning paint and builds by KR Customs, including three America's Most Beautiful Roadster winners."
   shareImage={heroImg}
 >
-  <Hero src={heroImg} alt="An award-winning roadster">
-    <div class="absolute bottom-2 left-0 right-0 z-[5]">
-      <div class="krc-panel py-3 md:py-5 px-6 md:px-10">
-        <h1 class="krc-heading mb-3">Award Winning Paint and Builds</h1>
-        <p class="krc-body">
-          Over the last 30 years, I have had the honor of working on some amazing projects. Some dream cars were
-          intended to compete for awards from the beginning and others just for the owner's enjoyment. I think every
-          project has the potential to be an award winner and I am very proud of the awards my work has earned. Many
-          of those vehicles have been featured in magazines like "Hot Rod" or "Street Rodder" and I hang their
-          photos in my shop, because I still enjoy seeing them year after year.
-        </p>
-      </div>
-    </div>
+  <Hero src={heroImg} alt="Award-winning cars at a car show, with a Keith Russell Paint & Body Works sign">
+    <p class="krc-eyebrow">Awards</p>
+    <h1 class="krc-h1 mt-3">Award Winning Paint and Builds</h1>
+    <p class="krc-lead mt-5">
+      Over the last 30 years, I have had the honor of working on some amazing projects. Some dream cars were
+      intended to compete for awards from the beginning and others just for the owner's enjoyment. I think every
+      project has the potential to be an award winner and I am very proud of the awards my work has earned. Many
+      of those vehicles have been featured in magazines like "Hot Rod" or "Street Rodder" and I hang their
+      photos in my shop, because I still enjoy seeing them year after year.
+    </p>
   </Hero>
 
-  {awards.map((award) => (
-    <section class="w-full" aria-label={`${award.car}, ${award.year}`}>
-      <div class="krc-red-bar mt-6"></div>
-      <div class:list={[award.bg, 'w-full']}>
-        <div class="krc-section py-8 md:py-12">
-          <div class="w-full max-w-[1302px] mx-auto mb-6">
-            <div class="relative w-full h-[30vh] sm:h-[40vh] md:h-[320px] overflow-hidden rounded-[4px]">
-              <Image src={award.img} alt={award.car} class="absolute inset-0 w-full h-full object-cover" />
+  <section class="bg-surface krc-section" aria-labelledby="ambr">
+    <div class="krc-container">
+      <h2 id="ambr" class="krc-h2">America's Most Beautiful Roadster Award</h2>
+
+      <div class="mt-12 space-y-16 md:space-y-24">
+        {awards.map((award) => (
+          <article aria-label={`${award.year}, ${award.car}`}>
+            <Image src={award.img} alt={award.car} widths={[640, 1150]} sizes="(min-width: 1280px) 1184px, 100vw" class="w-full h-auto rounded-[2px]" />
+            <div class="mt-8">
+              <p class="krc-eyebrow">{award.year}</p>
+              <h3 class="krc-h3 mt-2 !text-[2rem]">{award.car}</h3>
+              <p class="mt-1 text-text-muted">Owner: {award.owner}</p>
+              <p class="krc-label mt-6">My favorite part</p>
+              <blockquote class="krc-prose mt-2 max-w-2xl border-l-2 border-kr-red pl-5">{award.quote}</blockquote>
             </div>
-          </div>
-          <div class="w-full max-w-[1302px] mx-auto flex flex-col md:flex-row gap-0">
-            <div class="krc-panel flex-[2] p-6 md:p-10">
-              <h2 class="krc-heading mb-3">{award.title}</h2>
-              <p class="krc-body">{award.quote}</p>
-            </div>
-            <div class="krc-panel flex-[1] p-6 md:p-10 border-t border-white/10 md:border-t-0 md:border-l">
-              <div class="krc-body leading-8 space-y-1">
-                <p>Year Award Received: {award.year}</p>
-                <p>Car: {award.car}</p>
-                <p>Owner: {award.owner}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
 </BaseLayout>

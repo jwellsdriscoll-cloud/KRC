@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section id="projects-grid" aria-label="Projects" class="krc-section py-6">
+<section id="projects-grid" aria-label="Projects" class="krc-container pt-4 pb-16 md:pb-24">
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
