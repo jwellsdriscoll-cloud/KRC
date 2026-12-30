@@ -4,15 +4,18 @@ import { Image } from 'astro:assets';
 interface Props {
   src: ImageMetadata;
   alt: string;
+  /** Force a layout instead of choosing it from the photo's shape. */
+  layout?: 'banner' | 'split';
 }
-const { src, alt } = Astro.props;
+const { src, alt, layout: forced } = Astro.props;
 
 // The site's photos are small (750px wide, or 1150×300 panoramic strips), so
 // the layout follows the photo's shape instead of stretching it full-screen:
 //  - panoramic strips → shown uncropped across the top, text below ("banner")
 //  - regular photos   → text left, photo right fading into black ("split");
 //                       on phones the photo sits on top, text below
-const layout = src.width / src.height > 2.5 ? 'banner' : 'split';
+const layout = forced ?? (src.width / src.height > 2.5 ? 'banner' : 'split');
+const splitWidths = [480, 750, 1150].filter((w) => w <= src.width);
 ---
 {layout === 'banner' ? (
   <section class="bg-ink pt-[67px] md:pt-[91px]">
@@ -38,7 +41,7 @@ const layout = src.width / src.height > 2.5 ? 'banner' : 'split';
         <Image
           src={src}
           alt={alt}
-          widths={[480, 750]}
+          widths={splitWidths}
           sizes="(min-width: 1024px) 58vw, 100vw"
           class="w-full aspect-[5/3] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full object-cover"
           loading="eager"

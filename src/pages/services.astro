@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import heroImg from '../assets/site/hero-services.jpg';
+import heroImg from '../content/projects/1961-chevrolet-corvette/hero.jpg';
 import inspect1 from '../assets/site/inspection-1.jpg';
 import inspect2 from '../assets/site/inspection-2.jpg';
 import inspect3 from '../assets/site/inspection-3.jpg';
@@ -22,7 +22,7 @@ const tabOff = 'text-text-muted border-transparent hover:text-white';
   description="How KR Customs works: build planning, inspection, sheet metal repair, custom chassis construction, paint and final assembly."
   shareImage={heroImg}
 >
-  <Hero src={heroImg} alt="A silver 1961 Corvette with red side coves">
+  <Hero src={heroImg} alt="A silver 1961 Corvette convertible on a desert road" layout="split">
     <p class="krc-eyebrow">Services</p>
     <h1 class="krc-h1 mt-3">Custom Paint, Bodywork and Chassis Services</h1>
   </Hero>
