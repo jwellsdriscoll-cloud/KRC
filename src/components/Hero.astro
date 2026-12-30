@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+const { src, alt } = Astro.props;
+---
+<!-- Full-viewport hero image with red bars pinned to the top and bottom edges.
+     Overlay content goes in the default slot. -->
+<div class="relative w-full h-screen overflow-hidden">
+  <div class="krc-red-bar absolute top-0 left-0 right-0 z-10"></div>
+  <div class="krc-red-bar absolute bottom-0 left-0 right-0 z-10"></div>
+  <Image
+    src={src}
+    alt={alt}
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <slot />
+</div>

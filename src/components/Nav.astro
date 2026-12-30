@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/logo.png';
+
+const navItems = [
+  { label: 'Projects', href: '/projects/#projects-grid', match: '/projects' },
+  { label: 'Services', href: '/services/', match: '/services' },
+  { label: 'Awards',   href: '/awards/',   match: '/awards'   },
+  { label: 'About Us', href: '/about/',    match: '/about'    },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (match: string) => path === match;
+---
+<nav id="site-nav" aria-label="Main" class="fixed left-0 right-0 top-0 z-50 bg-[rgba(0,0,0,0.9)]">
+  <div class="krc-section flex items-center pb-4 md:pb-6 pt-4 gap-4">
+    <a href="/" class="shrink-0" aria-label="KR Customs home">
+      <Image src={logo} alt="KR Customs" class="h-10 md:h-[72px] w-auto object-contain" loading="eager" />
+    </a>
+
+    <div class="hidden md:flex flex-1 items-center justify-end gap-6 lg:gap-10 flex-nowrap min-w-0">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isCurrent(item.match) ? 'page' : undefined}
+          class:list={[
+            'krc-font shrink-0 leading-8 text-[16px] lg:text-[20px] uppercase whitespace-nowrap transition-colors duration-200',
+            isCurrent(item.match) ? 'text-[#eb3223]' : 'text-white hover:text-[#f1ea5a]',
+          ]}
+        >{item.label}</a>
+      ))}
+      <a href="/about/" class="krc-btn-outline shrink-0 ml-4 px-4 md:px-6 py-2">Make Your Appointment</a>
+    </div>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      class="md:hidden ml-auto text-white p-2 shrink-0 cursor-pointer"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+    >
+      <svg class="icon-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="icon-close hidden" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div id="nav-mobile" hidden class="md:hidden flex-col items-start krc-section pb-4 gap-4 border-t border-white/10 [&:not([hidden])]:flex">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isCurrent(item.match) ? 'page' : undefined}
+        class:list={['krc-font text-[18px] uppercase whitespace-nowrap pt-2', isCurrent(item.match) ? 'text-[#eb3223]' : 'text-white']}
+      >{item.label}</a>
+    ))}
+    <a href="/about/" class="krc-btn-outline px-6 py-2">Make Your Appointment</a>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('site-nav')!;
+  const toggle = document.getElementById('nav-toggle')!;
+  const menu = document.getElementById('nav-mobile')!;
+
+  // Keep anchored sections (e.g. #projects-grid) clear of the fixed nav
+  const setNavHeight = () =>
+    document.documentElement.style.setProperty('--nav-height', `${nav.querySelector('div')!.offsetHeight}px`);
+  setNavHeight();
+  addEventListener('resize', setNavHeight);
+
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.icon-open')!.classList.toggle('hidden', open);
+    toggle.querySelector('.icon-close')!.classList.toggle('hidden', !open);
+  };
+  toggle.addEventListener('click', () => setOpen(Boolean(menu.hidden)));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setOpen(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+</script>

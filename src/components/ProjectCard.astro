@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+---
+<!-- The whole card is one link to the project's photo page -->
+<a
+  href={`/projects/${project.id}/`}
+  class="relative block w-full aspect-video overflow-hidden rounded-[8px] group"
+>
+  <Image
+    src={project.data.hero}
+    alt=""
+    widths={[480, 750]}
+    sizes="(min-width: 768px) 50vw, 100vw"
+    class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+  />
+  <div class="absolute bottom-0 left-0 right-0 bg-[rgba(0,0,0,0.4)] flex items-end justify-end p-4 rounded-b-[8px]">
+    <span class="krc-btn-outline px-4 md:px-6 py-2">
+      See Project Photos<span class="sr-only">: {project.data.title}</span>
+    </span>
+  </div>
+</a>

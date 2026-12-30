@@ -1,0 +1,72 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, hero } = project.data;
+
+// Every photo in the project's folder is part of its gallery, in file-name order.
+// The heading image (hero.jpg) is shown at the top instead.
+const allPhotos = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/content/projects/*/*.{jpg,jpeg,png,JPG,JPEG,PNG}',
+  { eager: true },
+);
+const photos = Object.entries(allPhotos)
+  .filter(([path]) => path.split('/').at(-2) === project.id && !/\/hero\.[a-z]+$/i.test(path))
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, mod]) => mod.default);
+
+const { Content } = await render(project);
+const hasStory = Boolean(project.body?.trim());
+---
+<BaseLayout
+  title={title}
+  description={`Photos of the ${title} from the KR Customs shop in Silverdale, Washington.`}
+  shareImage={hero}
+>
+  <Hero src={hero} alt={title}>
+    <div class="absolute bottom-2 left-0 right-0 z-[5]">
+      <div class="krc-panel flex flex-row items-center justify-between py-3 md:py-5 px-6 md:px-10">
+        <h1 class="krc-heading">{title}</h1>
+        <a href="#photo-gallery" class="krc-btn px-4 md:px-6 py-2 md:py-4 shrink-0 ml-6">See Photos</a>
+      </div>
+    </div>
+  </Hero>
+
+  <div class="krc-red-bar"></div>
+
+  {hasStory && (
+    <section class="krc-section lg:px-[12%] pt-6" aria-label="About this build">
+      <div class="krc-panel krc-body p-6 md:p-10 space-y-4"><Content /></div>
+    </section>
+  )}
+
+  <section id="photo-gallery" aria-label="Photos" class="px-4 sm:px-8 lg:px-[12%] py-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      {photos.map((photo, i) => {
+        const tall = i === 0 || i === 4;
+        return (
+          <div class:list={['relative overflow-hidden rounded-[4px]', tall && 'md:row-span-2']}>
+            <div class:list={['w-full relative', tall ? 'aspect-[3/4] md:h-full' : 'aspect-video']}>
+              <Image
+                src={photo}
+                alt={`${title}, photo ${i + 1} of ${photos.length}`}
+                widths={[480, 750]}
+                sizes="(min-width: 768px) 38vw, 100vw"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
