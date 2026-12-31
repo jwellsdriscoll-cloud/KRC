@@ -17,14 +17,17 @@ import shopImg from '../assets/site/shop-instagram.jpg';
 
   <!-- About the shop (no top padding: it continues straight on from the page heading) -->
   <section class="pb-16 md:pb-24" aria-labelledby="shop-heading">
-    <div class="krc-container grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:items-center">
-      <Image
-        src={shopImg}
-        alt="A blue custom car on jack stands inside the KR Customs shop"
-        widths={[480, 800]}
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        class="w-full aspect-[4/3] object-cover object-[50%_30%] rounded-[2px]"
-      />
+    <div class="krc-container grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <!-- On wide screens the photo takes the text block's height (it's absolutely positioned, so it never sets the height itself) -->
+      <div class="relative aspect-[4/3] lg:aspect-auto">
+        <Image
+          src={shopImg}
+          alt="A blue custom car on jack stands inside the KR Customs shop"
+          widths={[480, 800, 1080]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover object-[50%_35%] rounded-[2px]"
+        />
+      </div>
       <div>
         <h2 id="shop-heading" class="krc-h2">About the KR Customs Shop</h2>
         <div class="krc-prose mt-5 max-w-3xl">
