@@ -8,24 +8,33 @@ import heroImg from '../assets/site/hero-about.jpg';
   description="About the KR Customs shop in Bremerton, WA, how to make an appointment, and Keith, the owner and builder."
   shareImage={heroImg}
 >
-  <Hero src={heroImg} alt="The KR Customs shop">
+  <Hero src={heroImg} alt="The KR Customs shop" layout="split">
     <p class="krc-eyebrow">About Us</p>
-    <h1 class="krc-h1 mt-3">About the KR Customs Shop</h1>
-    <p class="krc-lead mt-5">
-      The KR Customs shop is equipped with a metal working station, paint room, dedicated
-      assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
-      All vehicles are stored inside and the building is secured every night. Transportation for
-      non-drivable vehicles can be arranged upon completion of the work agreement.
-    </p>
-    <p class="mt-5">
-      See what's in the shop now on Instagram: <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
-    </p>
+    <h1 class="krc-h1 mt-3">Small Shop. Award-Winning Work.</h1>
   </Hero>
 
+  <!-- About the shop (no top padding: it continues straight on from the page heading) -->
+  <section class="pb-16 md:pb-24" aria-labelledby="shop-heading">
+    <div class="krc-container">
+      <h2 id="shop-heading" class="krc-h2">About the KR Customs Shop</h2>
+      <div class="krc-prose mt-5 max-w-3xl">
+        <p>
+          The KR Customs shop is equipped with a metal working station, paint room, dedicated
+          assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
+          All vehicles are stored inside and the building is secured every night. Transportation for
+          non-drivable vehicles can be arranged upon completion of the work agreement.
+        </p>
+        <p>
+          See what's in the shop now on Instagram: <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section id="appointment" class="bg-surface krc-section" aria-labelledby="appointment-heading">
-    <div class="krc-container grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <div class="krc-container">
       <h2 id="appointment-heading" class="krc-h2">Making an Appointment</h2>
-      <div class="max-w-3xl">
+      <div class="mt-5 max-w-3xl">
         <p class="krc-prose">
           The KR Customs shop is located in Bremerton, WA. The building is clearly marked with our logo and sign.
           Because of the demanding workflow, initial meetings and estimates are by appointment only. No drop-ins,
@@ -51,9 +60,9 @@ import heroImg from '../assets/site/hero-about.jpg';
   </section>
 
   <section class="krc-section">
-    <div class="krc-container grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <div class="krc-container">
       <h2 class="krc-h2">About the Owner</h2>
-      <div class="krc-prose max-w-3xl">
+      <div class="krc-prose mt-5 max-w-3xl">
         <p>
           I'm not a flashy guy. I think the subtle features that sneak up on you are the best. I can
           appreciate the timeless look of cars with stock colors and the pop of a custom color. After all
