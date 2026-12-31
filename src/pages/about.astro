@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import heroImg from '../assets/site/hero-about.jpg';
+import shopImg from '../assets/site/shop-instagram.jpg';
 ---
 <BaseLayout
   title="About KR Customs: Custom Car Shop in Bremerton, WA"
@@ -15,18 +17,27 @@ import heroImg from '../assets/site/hero-about.jpg';
 
   <!-- About the shop (no top padding: it continues straight on from the page heading) -->
   <section class="pb-16 md:pb-24" aria-labelledby="shop-heading">
-    <div class="krc-container">
-      <h2 id="shop-heading" class="krc-h2">About the KR Customs Shop</h2>
-      <div class="krc-prose mt-5 max-w-3xl">
-        <p>
-          The KR Customs shop is equipped with a metal working station, paint room, dedicated
-          assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
-          All vehicles are stored inside and the building is secured every night. Transportation for
-          non-drivable vehicles can be arranged upon completion of the work agreement.
-        </p>
-        <p>
-          See what's in the shop now on Instagram: <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
-        </p>
+    <div class="krc-container grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:items-center">
+      <Image
+        src={shopImg}
+        alt="A blue custom car on jack stands inside the KR Customs shop"
+        widths={[480, 800]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="w-full aspect-[4/3] object-cover object-[50%_30%] rounded-[2px]"
+      />
+      <div>
+        <h2 id="shop-heading" class="krc-h2">About the KR Customs Shop</h2>
+        <div class="krc-prose mt-5 max-w-3xl">
+          <p>
+            The KR Customs shop is equipped with a metal working station, paint room, dedicated
+            assembly/disassembly and storage spaces for each vehicle and its parts while it's being worked on.
+            All vehicles are stored inside and the building is secured every night. Transportation for
+            non-drivable vehicles can be arranged upon completion of the work agreement.
+          </p>
+          <p>
+            See what's in the shop now on Instagram: <a href="https://www.instagram.com/krcustom82/" class="krc-link" rel="me">@krcustom82</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>
